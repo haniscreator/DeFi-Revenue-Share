@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'wallet_address'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -29,4 +29,21 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Get the token balance associated with the user.
+     */
+    public function tokenBalance()
+    {
+        return $this->hasOne(TokenBalance::class);
+    }
+
+    /**
+     * Get the dividend distributions associated with the user.
+     */
+    public function dividendDistributions()
+    {
+        return $this->hasMany(DividendDistribution::class);
+    }
 }
+
